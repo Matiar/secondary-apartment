@@ -44,6 +44,7 @@ export function ListingsPreview() {
                       src={l.imageSrc}
                       alt={l.title}
                       fill
+                      sizes="(max-width: 1024px) 100vw, 33vw"
                       className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-black/0 to-black/0" />

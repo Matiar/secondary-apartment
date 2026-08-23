@@ -87,6 +87,7 @@ export function Hero() {
                     src="/images/hero.jpg"
                     alt="Premium modern apartment living room with natural light"
                     fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                     priority
                   />

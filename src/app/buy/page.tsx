@@ -26,7 +26,13 @@ export default function BuyPage() {
           {listings.map((l) => (
             <Card key={l.id} className="overflow-hidden">
               <div className="relative aspect-[16/10] w-full">
-                <Image src={l.imageSrc} alt={l.title} fill className="object-cover" />
+                <Image
+                  src={l.imageSrc}
+                  alt={l.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover"
+                />
                 <div className="absolute left-4 top-4 flex flex-wrap gap-2">
                   {l.badges.map((b) => (
                     <Badge key={b} className="bg-background/60">
