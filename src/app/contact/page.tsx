@@ -1,23 +1,30 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 
 import { PageShell } from "@/components/site/page-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact a Dhaka resale apartment advisor",
   description:
-    "Contact Dhaka Prime Flips to buy or sell secondary apartments in prime Dhaka locations.",
-};
+    "Talk to Dhaka Prime Flips about buying or selling a verified secondary apartment in Gulshan, Banani, Dhanmondi, and other prime Dhaka locations.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <PageShell
       title="Contact Dhaka Prime Flips"
-      description="Tell us what you need. We’ll respond with next steps. (Dummy/static form.)"
+      description="Tell us what you need. We’ll respond with next steps for buying or selling a secondary apartment in prime Dhaka."
+      breadcrumbs={[
+        { href: "/", label: "Home" },
+        { label: "Contact" },
+      ]}
     >
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
@@ -49,7 +56,7 @@ export default function ContactPage() {
                     Submit
                   </Button>
                   <p className="text-xs text-muted">
-                    No backend connected yet—this is production-ready UI structure.
+                    We’ll reply with next steps by email or phone.
                   </p>
                 </div>
               </form>
@@ -62,17 +69,12 @@ export default function ContactPage() {
             <Info
               icon={<MapPin className="size-4" aria-hidden="true" />}
               title="Service area"
-              value="Gulshan–Banani–Dhanmondi, Dhaka"
-            />
-            <Info
-              icon={<Phone className="size-4" aria-hidden="true" />}
-              title="Phone"
-              value="+880 1X XXXX XXXX"
+              value={site.serviceAreaLabel}
             />
             <Info
               icon={<Mail className="size-4" aria-hidden="true" />}
               title="Email"
-              value="hello@dhakaprimeflips.com"
+              value={site.email}
             />
           </div>
         </div>

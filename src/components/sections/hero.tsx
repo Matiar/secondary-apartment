@@ -31,8 +31,7 @@ export function Hero() {
 
             <Reveal delay={0.05}>
               <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                Buy confidently.
-                <span className="text-gradient"> Sell faster.</span>
+                Buy and sell verified secondary apartments in Dhaka.
               </h1>
             </Reveal>
 

@@ -2,33 +2,42 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Scale, Timer } from "lucide-react";
 
+import { faqs } from "@/content/faq";
+import { FaqSection } from "@/components/seo/faq-section";
 import { PageShell } from "@/components/site/page-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Sell",
+export const metadata: Metadata = pageMetadata({
+  title: "Sell your apartment in Dhaka",
   description:
-    "Sell your apartment faster in Dhaka with professional valuation and a guided, premium process. Dummy forms only.",
-};
+    "Sell a resale apartment in Gulshan, Banani, Dhanmondi, and other prime Dhaka areas with a market-aligned valuation, screened buyers, and a guided closing process.",
+  path: "/sell",
+});
 
 export default function SellPage() {
   return (
     <PageShell
-      title="Sell your apartment faster"
+      title="Sell your apartment in Dhaka"
       description="Get a professional valuation and a clear selling plan—built for prime Dhaka resale apartments."
+      breadcrumbs={[
+        { href: "/", label: "Home" },
+        { label: "Sell" },
+      ]}
     >
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Card>
             <CardContent className="py-8">
               <p className="text-sm font-semibold tracking-tight">
-                Request a valuation (dummy form)
+                Request a valuation
               </p>
               <p className="mt-2 text-sm text-muted">
-                This is static UI only. Later we can wire it to a backend/CRM.
+                Share your apartment details. We’ll follow up with next steps and a
+                market-aligned range.
               </p>
 
               <form className="mt-6 grid gap-4">
@@ -101,6 +110,9 @@ export default function SellPage() {
             </Card>
           </div>
         </div>
+      </div>
+      <div className="mt-10">
+        <FaqSection items={faqs.sell} />
       </div>
     </PageShell>
   );

@@ -16,6 +16,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+Set `NEXT_PUBLIC_SITE_URL` to your production origin (no trailing slash) before launch. It is used for canonical URLs, Open Graph tags, JSON-LD, and the sitemap. See `.env.example`.
+
 ## Commands
 
 ```bash
@@ -36,7 +38,7 @@ src/
     site/             # Navbar/Footer/Page shell
     ui/               # Reusable UI primitives (shadcn-inspired)
   content/            # Dummy/static data
-  lib/                # Utilities (cn)
+  lib/                # Site config, SEO helpers, utilities (cn)
 public/
   images/             # Placeholder SVG visuals
 ```

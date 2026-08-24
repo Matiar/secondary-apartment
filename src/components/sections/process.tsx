@@ -27,7 +27,7 @@ export function ProcessSection() {
   return (
     <section className="py-14 sm:py-20">
       <Container>
-        <Reveal as="section" className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
             eyebrow="How it works"
             title="Two clear paths: buy or sell"

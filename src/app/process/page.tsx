@@ -13,21 +13,29 @@ import {
   Wallet,
 } from "lucide-react";
 
+import { faqs } from "@/content/faq";
+import { FaqSection } from "@/components/seo/faq-section";
 import { PageShell } from "@/components/site/page-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "How it works",
+export const metadata: Metadata = pageMetadata({
+  title: "How to buy or sell a secondary apartment in Dhaka",
   description:
-    "A structured, trust-first process for buying and selling secondary apartments in Dhaka.",
-};
+    "A structured process for buying and selling verified resale apartments in Dhaka: shortlist, visit, due diligence, valuation, buyer screening, and handover.",
+  path: "/process",
+});
 
 export default function ProcessPage() {
   return (
     <PageShell
-      title="How it works"
+      title="How to buy or sell a secondary apartment in Dhaka"
       description="Two clear paths. One premium experience. Designed to reduce uncertainty in the resale market."
+      breadcrumbs={[
+        { href: "/", label: "Home" },
+        { label: "How it works" },
+      ]}
     >
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
@@ -62,7 +70,7 @@ export default function ProcessPage() {
             </p>
             <div className="mt-6 grid gap-3">
               <Row icon={<Wallet className="size-4" aria-hidden="true" />} title="Valuation" desc="Market-aligned pricing based on current demand and comparable sales." />
-              <Row icon={<Sparkles className="size-4" aria-hidden="true" />} title="Premium presentation" desc="High-quality listing prep and positioning (dummy assets for now)." />
+              <Row icon={<Sparkles className="size-4" aria-hidden="true" />} title="Premium presentation" desc="High-quality listing prep and positioning for serious buyers." />
               <Row icon={<Timer className="size-4" aria-hidden="true" />} title="Faster buyer match" desc="We actively screen buyers to protect your time and pace." />
               <Row icon={<ShieldCheck className="size-4" aria-hidden="true" />} title="Trust-first process" desc="Clear steps designed to reduce uncertainty for both sides." />
               <Row icon={<Handshake className="size-4" aria-hidden="true" />} title="Close & handover" desc="Guidance from offer to handover with calm communication." />
@@ -81,6 +89,7 @@ export default function ProcessPage() {
           </CardContent>
         </Card>
       </div>
+      <FaqSection items={faqs.process} />
     </PageShell>
   );
 }

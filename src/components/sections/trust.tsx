@@ -38,7 +38,7 @@ export function Trust() {
   return (
     <section className="py-14 sm:py-20">
       <Container>
-        <Reveal as="section">
+        <Reveal>
           <SectionHeading
             eyebrow="Why Dhaka Prime Flips"
             title="A modern way to buy and sell secondary apartments"

@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+import { JsonLd } from "@/components/seo/json-ld";
 import { Footer } from "@/components/site/footer";
 import { Navbar } from "@/components/site/navbar";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,20 +19,26 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
-    default: "Dhaka Prime Flips — Verified Secondary Apartments",
+    default: "Dhaka Prime Flips — Verified Secondary Apartments in Dhaka",
     template: "%s — Dhaka Prime Flips",
   },
-  description:
-    "Dhaka Prime Flips is a premium Dhaka-based real estate trading company focused on verified secondary/resale apartments in prime locations. Buy confidently. Sell faster.",
-  applicationName: "Dhaka Prime Flips",
-  metadataBase: new URL("https://example.com"),
+  description: site.description,
+  applicationName: site.name,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Dhaka Prime Flips — Verified Secondary Apartments",
-    description:
-      "Premium, trustworthy, conversion-focused platform for buying and selling secondary apartments in prime Dhaka locations.",
+    title: "Dhaka Prime Flips — Verified Secondary Apartments in Dhaka",
+    description: site.description,
     type: "website",
-    siteName: "Dhaka Prime Flips",
+    siteName: site.name,
+    locale: site.locale,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dhaka Prime Flips — Verified Secondary Apartments in Dhaka",
+    description: site.description,
   },
   robots: { index: true, follow: true },
 };
@@ -45,6 +54,8 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

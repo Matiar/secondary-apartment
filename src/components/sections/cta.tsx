@@ -12,7 +12,7 @@ export function CtaSection() {
   return (
     <section className="py-14 sm:py-20">
       <Container>
-        <Reveal as="section">
+        <Reveal>
           <Card className="relative overflow-hidden">
             <div className="pointer-events-none absolute inset-0 -z-10">
               <div className="absolute -right-24 -top-28 h-72 w-72 rounded-full bg-[radial-gradient(circle_at_center,theme(colors.brand.300/0.28),transparent_60%)] blur-2xl" />
@@ -29,7 +29,7 @@ export function CtaSection() {
                 </h3>
                 <p className="mt-3 max-w-xl text-sm leading-6 text-muted sm:text-base">
                   Get a valuation for your apartment or browse verified resale options
-                  in prime Dhaka locations. Dummy data only — built for future scaling.
+                  in Gulshan, Banani, Dhanmondi, and other prime Dhaka locations.
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
